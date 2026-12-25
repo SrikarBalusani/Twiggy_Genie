@@ -18,7 +18,7 @@ services:
       - key: JWT_SECRET
         generateValue: true
       - key: FRONTEND_URL
-        value: https://twiggy-genie-food.vercel.app
+        value: https://twiggy-genie-food-seven.vercel.app
       - key: LLM_PROVIDER
         value: gemini
       - key: GEMINI_API_KEY

@@ -2,7 +2,7 @@
 
 Twiggy Genie is an AI-first food ordering platform across 6 Indian cities (**Bengaluru, Mumbai, Delhi, Hyderabad, Chennai, Pune**) seeded with 120 restaurants (`R001`–`R120`) and 3,000 dishes (`D0001`–`D3000`). Both external MCP assistants and Twiggy's own **Genie** web agent operate through the exact same authenticated **Streamable HTTP MCP server** at `/mcp`.
 
-> **Deployment status:** Built and verified locally; live public deployment URLs and live LLM evaluation numbers require configuring your MongoDB Atlas URI, runtime LLM API key, and hosting provider credentials (see Deployment & Next Steps below).
+> **Live app:** https://twiggy-genie-food-seven.vercel.app · **API:** https://twiggy-genie-api-fdui.onrender.com · **MCP endpoint:** `https://twiggy-genie-api-fdui.onrender.com/mcp` (free hosting: the first request after idle can take about a minute)
 
 ---
 
