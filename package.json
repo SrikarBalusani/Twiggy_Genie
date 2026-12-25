@@ -1,0 +1,26 @@
+{
+  "name": "twiggy-genie",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm:dev:server\" \"npm:dev:web\"",
+    "dev:server": "npm --workspace=@twiggy/server run dev",
+    "dev:web": "npm --workspace=@twiggy/web run dev",
+    "start": "concurrently \"npm:start:server\" \"npm:start:web\"",
+    "start:server": "npm --workspace=@twiggy/server run start",
+    "start:web": "npm --workspace=@twiggy/web run preview -- --port 5173 --strictPort",
+    "build": "npm --workspace=@twiggy/shared run build && npm --workspace=@twiggy/server run build && npm --workspace=@twiggy/web run build",
+    "seed": "npm --workspace=@twiggy/server run seed",
+    "test": "npm --workspace=@twiggy/server run test",
+    "eval": "npm --workspace=@twiggy/server run eval",
+    "typecheck": "npm --workspace=@twiggy/shared run typecheck && npm --workspace=@twiggy/server run typecheck && npm --workspace=@twiggy/web run typecheck"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.7.3"
+  }
+}
