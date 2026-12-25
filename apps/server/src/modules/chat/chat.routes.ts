@@ -81,7 +81,8 @@ chatRouter.post('/message', chatRateLimiter, async (req: AuthenticatedRequest, r
 chatRouter.post('/stream', chatRateLimiter, async (req: AuthenticatedRequest, res) => {
   let closed = false;
   const abortController = new AbortController();
-  req.on('close', () => {
+  // res 'close' tracks the client connection; req 'close' fires once the body is read.
+  res.on('close', () => {
     closed = true;
     abortController.abort();
   });

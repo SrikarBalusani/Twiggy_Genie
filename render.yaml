@@ -1,22 +1,26 @@
 services:
   - type: web
-    name: twiggy-genie-server
+    name: twiggy-genie-api
     runtime: node
     plan: free
-    buildCommand: npm install && npm --workspace=@twiggy/shared run build && npm --workspace=@twiggy/server run build
+    buildCommand: npm install --include=dev && npm --workspace=@twiggy/shared run build && npm --workspace=@twiggy/server run build
     startCommand: npm --workspace=@twiggy/server run start
     healthCheckPath: /health
     envVars:
       - key: NODE_ENV
         value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: MONGOMS_DISABLE_POSTINSTALL
+        value: "1"
       - key: MONGODB_URI
         sync: false
       - key: JWT_SECRET
         generateValue: true
       - key: FRONTEND_URL
-        sync: false
+        value: https://twiggy-genie-food.vercel.app
       - key: PUBLIC_API_BASE_URL
-        sync: false
+        value: https://twiggy-genie-api.onrender.com
       - key: LLM_PROVIDER
         value: gemini
       - key: GEMINI_API_KEY

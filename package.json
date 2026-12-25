@@ -14,6 +14,7 @@
     "start:server": "npm --workspace=@twiggy/server run start",
     "start:web": "npm --workspace=@twiggy/web run preview -- --port 5173 --strictPort",
     "build": "npm --workspace=@twiggy/shared run build && npm --workspace=@twiggy/server run build && npm --workspace=@twiggy/web run build",
+    "build:web": "npm --workspace=@twiggy/shared run build && npm --workspace=@twiggy/web run build",
     "seed": "npm --workspace=@twiggy/server run seed",
     "test": "npm --workspace=@twiggy/server run test",
     "eval": "npm --workspace=@twiggy/server run eval",

@@ -135,7 +135,8 @@ async function getPastOrdersSummary(userId: string): Promise<string | undefined>
 }
 
 function getTimeContext(): string {
-  const hour = new Date().getHours();
+  // All supported cities are in IST (UTC+5:30); hosts usually run in UTC.
+  const hour = new Date(Date.now() + 330 * 60_000).getUTCHours();
   if (hour < 11) return 'Morning / Breakfast hours';
   if (hour < 15) return 'Afternoon / Lunch hours';
   if (hour < 18) return 'Evening / Snacks hours';

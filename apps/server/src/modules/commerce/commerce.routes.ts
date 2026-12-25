@@ -132,7 +132,7 @@ commerceRouter.get('/orders/stream/events', (req: AuthenticatedRequest, res) => 
     res.write(': ping\n\n');
   }, 20_000);
 
-  req.on('close', () => {
+  res.on('close', () => {
     clearInterval(heartbeat);
     orderEvents.off('order_update', onUpdate);
   });

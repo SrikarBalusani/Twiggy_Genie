@@ -69,7 +69,8 @@ mcpRouter.post('/', async (req: AuthenticatedRequest, res) => {
       return;
     }
 
-    res.status(400).json({
+    // Per the MCP spec, 404 tells clients to re-initialize (e.g. after a server restart).
+    res.status(sessionId ? 404 : 400).json({
       jsonrpc: '2.0',
       error: {
         code: -32000,
