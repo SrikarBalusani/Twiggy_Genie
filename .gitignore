@@ -9,3 +9,5 @@ build/
 coverage/
 eval-results/last-run*.tmp.json
 .env.example
+.vercel
+.env*

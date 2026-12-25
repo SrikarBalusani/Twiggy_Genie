@@ -15,7 +15,8 @@ const EnvSchema = z.object({
   USE_INMEMORY_DB: z.string().optional().default('false'),
   JWT_SECRET: z.string().min(8).default('dev-insecure-jwt-secret-change-in-prod'),
   FRONTEND_URL: z.string().default('http://localhost:5173'),
-  PUBLIC_API_BASE_URL: z.string().default('http://localhost:3000'),
+  // Render sets RENDER_EXTERNAL_URL to the service's real public address.
+  PUBLIC_API_BASE_URL: z.string().default(process.env.RENDER_EXTERNAL_URL ?? 'http://localhost:3000'),
   LLM_PROVIDER: z
     .enum(['gemini', 'openai', 'anthropic', 'groq', 'openrouter'])
     .default('gemini'),
